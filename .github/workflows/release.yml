@@ -23,4 +23,7 @@ jobs:
       id-token: write
       attestations: write
     uses: glitchr-studio/ci/.github/workflows/php-release.yml@138b69073f0983bce077fbb9e1f4e4ad88c77dc7
-    secrets: inherit
+    # Named: `secrets: inherit` passes nothing to a workflow of another organisation.
+    secrets:
+      PACKAGIST_USERNAME: ${{ secrets.PACKAGIST_USERNAME }}
+      PACKAGIST_TOKEN: ${{ secrets.PACKAGIST_TOKEN }}
